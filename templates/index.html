@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GraphX – Ứng dụng Đồ Thị Trực Quan</title>
 
+    <!-- CSS chính -->
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 
     <!-- Leaflet CSS -->
@@ -32,7 +33,7 @@
             <li onclick="switchPanel('representation')">Biểu Diễn</li>
             <li onclick="switchPanel('realtimeMap')">Bản Đồ Thực Tế</li>
 
-            <!-- FIXED: Gọi đúng hàm Import JSON -->
+            <!-- Import JSON -->
             <li onclick="loadGraphDialog()">Import JSON</li>
 
             <!-- Xuất JSON -->
@@ -111,9 +112,8 @@
             <button onclick="resetMapRoute()">🧹 Xóa tuyến đường</button>
         </div>
 
-        <!-- IMPORT JSON (panel hidden – không dùng nữa) -->
+        <!-- INPUT IMPORT JSON (ẩn) -->
         <input type="file" id="jsonFileInput" accept="application/json" style="display:none">
-
     </div>
 
     <!-- STATISTICS -->
@@ -136,7 +136,9 @@
             <span>Kết quả thuật toán</span>
             <button onclick="closeResult()">✖</button>
         </div>
-        <pre id="resultOutput">Chưa có thuật toán nào chạy.</pre>
+        <div class="result-body">
+            <div id="resultOutput">Chưa có thuật toán nào chạy.</div>
+        </div>
     </div>
 
     <!-- GLOBAL MODAL -->
@@ -147,7 +149,7 @@
     <!-- Leaflet JS -->
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
-    <!-- SCRIPT -->
+    <!-- SCRIPT CORE -->
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 
 </body>

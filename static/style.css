@@ -1,135 +1,244 @@
+/* =========================================
+   THEME VARIABLES – MATERIAL 3 STYLE
+   ========================================= */
 
 :root {
-    --bg: #f5f7fb;
-    --text: #222;
-    --primary: #3A7AFE;
-    --primary-dark: #2a64d4;
-    --panel: #ffffff;
-    --border: #dcdcdc;
-    --soft: #eef1f7;
+    --bg: #f3f4f8;
+    --bg-elevated: #ffffff;
+    --text: #1f2933;
+
+    --primary: #3a7afe;
+    --primary-dark: #2a5fd4;
+    --primary-soft: rgba(58, 122, 254, 0.12);
+
+    --accent: #6f4ff2;
+    --danger: #e25563;
+    --success: #23c181;
+    --warning: #ffb648;
+
+    --border-subtle: #d5d8e2;
+    --shadow-soft: 0 6px 18px rgba(15, 23, 42, 0.08);
+
+    --radius-sm: 6px;
+    --radius-md: 10px;
+    --radius-lg: 16px;
+
+    --font-sans: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono: "JetBrains Mono", "Consolas", "SFMono-Regular", monospace;
 }
 
 body.dark {
-    --bg: #1d1f25;
-    --text: #e6e6e6;
-    --panel: #2a2c33;
-    --border: #444;
-    --soft: #33353c;
+    --bg: #111827;
+    --bg-elevated: #1f2933;
+    --text: #e5e7eb;
+
+    --primary: #60a5fa;
+    --primary-dark: #3b82f6;
+    --primary-soft: rgba(96, 165, 250, 0.18);
+
+    --accent: #a78bfa;
+
+    --border-subtle: #374151;
+    --shadow-soft: 0 12px 32px rgba(0, 0, 0, 0.65);
 }
 
-* { margin: 0; padding: 0; box-sizing: border-box; }
+/* =========================================
+   GLOBAL RESET
+   ========================================= */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
 
 body {
-    font-family: "Poppins", sans-serif;
-    background: var(--bg);
+    font-family: var(--font-sans);
+    background: radial-gradient(circle at top, #eef2ff 0, var(--bg) 42%, var(--bg) 100%);
     color: var(--text);
-    overflow: hidden;
+    overflow: hidden; /* layout full-screen, không scroll body */
+    -webkit-font-smoothing: antialiased;
 }
 
+/* link mặc định */
+a {
+    color: inherit;
+    text-decoration: none;
+}
 
-
-/* ============================
+/* =========================================
    TOP NAVIGATION BAR
-   ============================ */
+   ========================================= */
 
 .top-nav {
     height: 60px;
-    background: linear-gradient(90deg, #3A7AFE, #6F4FF2);
+    background: linear-gradient(90deg, #3a7afe, #6f4ff2);
     display: flex;
     align-items: center;
-    padding: 0 24px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+    padding: 0 28px;
+    box-shadow: 0 4px 18px rgba(15, 23, 42, 0.3);
     color: #fff;
+    position: relative;
+    z-index: 20;
 }
 
 .top-nav .logo {
     font-size: 22px;
-    font-weight: 700;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.top-nav .logo::before {
+    content: "";
+    width: 26px;
+    height: 26px;
+    border-radius: 10px;
+    background: radial-gradient(circle at 30% 20%, #fff 0, #c6d4ff 30%, #3a7afe 100%);
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
 }
 
 .top-nav .menu {
     display: flex;
-    gap: 22px;
-    margin-left: 60px;
+    gap: 16px;
+    margin-left: 48px;
+    list-style: none;
 }
 
 .top-nav .menu li {
-    list-style: none;
-    padding: 7px 12px;
+    padding: 7px 14px;
+    border-radius: 999px;
     cursor: pointer;
-    border-radius: 5px;
-    transition: 0.2s;
+    font-size: 14px;
+    font-weight: 500;
+    opacity: 0.9;
+    transition: background 0.18s ease, transform 0.18s ease, opacity 0.18s ease;
 }
 
 .top-nav .menu li:hover {
-    background: rgba(255,255,255,0.25);
+    background: rgba(255, 255, 255, 0.18);
+    transform: translateY(-1px);
+    opacity: 1;
 }
 
 .theme-toggle {
     margin-left: auto;
     font-size: 22px;
     cursor: pointer;
-    padding: 5px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, 0.16);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.18s ease, transform 0.18s ease;
 }
 
+.theme-toggle:hover {
+    background: rgba(15, 23, 42, 0.26);
+    transform: translateY(-1px);
+}
 
-
-/* ============================
-   RIBBON TOOLBAR
-   ============================ */
+/* =========================================
+   TOOLBAR (RIBBON)
+   ========================================= */
 
 .toolbar {
     width: 100%;
-    height: 68px;
-    background: var(--panel);
-    border-bottom: 1px solid var(--border);
+    height: 76px;
+    background: var(--bg-elevated);
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
     align-items: center;
-    padding: 10px 25px;
-    gap: 32px;
+    padding: 10px 26px;
+    gap: 24px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, 0.04);
+    position: relative;
+    z-index: 10;
 }
 
 .tool-group {
     display: flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
+    background: rgba(148, 163, 184, 0.08);
+    padding: 7px 10px;
+    border-radius: var(--radius-md);
 }
 
+.tool-group-label {
+    font-size: 13px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+    margin-right: 2px;
+}
+
+/* buttons trong toolbar */
 .tool-group button {
-    padding: 8px 16px;
+    padding: 7px 14px;
     background: var(--primary);
-    border-radius: 6px;
+    border-radius: 999px;
     border: none;
     color: #fff;
     font-weight: 600;
+    font-size: 13px;
     cursor: pointer;
-    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.45);
+    transition: background 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
 }
 
 .tool-group button:hover {
     background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.55);
 }
 
+.tool-group button:active {
+    transform: translateY(0);
+    box-shadow: 0 3px 8px rgba(37, 99, 235, 0.5);
+}
+
+/* input trong toolbar */
 .tool-group input {
-    padding: 7px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-    background: var(--panel);
+    padding: 7px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--border-subtle);
+    background: #f9fafb;
     color: var(--text);
+    font-size: 13px;
+    min-width: 90px;
+    outline: none;
+    transition: border 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
 }
 
+.tool-group input:focus {
+    border-color: var(--primary);
+    background: #ffffff;
+    box-shadow: 0 0 0 2px var(--primary-soft);
+}
 
-
-/* ============================
-   TOGGLE SWITCH STYLE
-   ============================ */
-
+/* toggle directed */
 .toggle {
     display: flex;
     align-items: center;
     gap: 6px;
     cursor: pointer;
     font-weight: 500;
+    font-size: 13px;
+    color: #4b5563;
 }
 
 .toggle input {
@@ -137,192 +246,73 @@ body {
     height: 18px;
 }
 
-
-
-/* ============================
+/* =========================================
    STATISTICS PANEL
-   ============================ */
+   ========================================= */
 
 .stat-panel {
     height: 40px;
-    background: var(--soft);
-    border-bottom: 1px solid var(--border);
+    background: rgba(148, 163, 184, 0.08);
+    border-bottom: 1px solid var(--border-subtle);
     display: flex;
-    gap: 25px;
+    gap: 24px;
     align-items: center;
-    padding: 0 25px;
-    font-size: 14px;
+    padding: 0 26px;
+    font-size: 13px;
     font-weight: 500;
+    color: #4b5563;
 }
 
+body.dark .stat-panel {
+    background: rgba(15, 23, 42, 0.85);
+    color: #e5e7eb;
+}
 
+.stat-item {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
 
-/* ============================
-   CANVAS RENDER AREA
-   ============================ */
+.stat-item span.label {
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+    color: #9ca3af;
+}
+
+/* =========================================
+   MAIN CANVAS / MAP AREA
+   ========================================= */
 
 .canvas-wrapper {
     width: 100%;
-    height: calc(100vh - 170px);
-    background: var(--bg);
+    height: calc(100vh - 60px - 76px - 40px); /* top-nav + toolbar + stat-panel */
+    background: radial-gradient(circle at top left, #e5edff 0, var(--bg) 45%, var(--bg) 100%);
     position: relative;
+    overflow: hidden;
 }
 
+/* canvas hiển thị đồ thị */
 #graphCanvas {
     width: 100%;
     height: 100%;
     cursor: crosshair;
-    background: var(--panel);
-    border-top: 1px solid var(--border);
+    background: var(--bg-elevated);
+    border-top: 1px solid rgba(148, 163, 184, 0.35);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 }
 
-
-
-/* ============================
-   RESULT PANEL (BOTTOM SLIDE-UP)
-   ============================ */
-
-.result-panel {
+/* map thực tế (Leaflet) – dùng chung wrapper */
+.map-wrapper,
+#mapContainer {
     width: 100%;
-    height: 260px;
-    background: var(--panel);
-    position: absolute;
-    bottom: 0;
-    display: none;
-    flex-direction: column;
-    border-top: 2px solid var(--border);
-    animation: slideUp 0.4s ease;
-}
-
-@keyframes slideUp {
-    from { transform: translateY(260px); }
-    to { transform: translateY(0); }
-}
-
-.result-header {
-    background: var(--primary);
-    padding: 12px 15px;
-    color: white;
-    font-weight: 600;
-    display: flex;
-    justify-content: space-between;
-}
-
-.result-header button {
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    font-size: 20px;
-}
-
-#resultOutput {
-    padding: 15px;
-    font-size: 14px;
-    white-space: pre-line;
-}
-
-
-
-/* ============================
-   MODAL GLOBAL
-   ============================ */
-
-.modal {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,0.45);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    backdrop-filter: blur(4px);
-}
-
-.modal-content {
-    width: 420px;
-    background: var(--panel);
-    padding: 25px;
-    border-radius: 12px;
-    box-shadow: 0 5px 28px rgba(0,0,0,0.35);
-    animation: fadeIn 0.3s ease;
-}
-
-@keyframes fadeIn {
-    from { opacity: 0; transform: translateY(-12px); }
-    to { opacity: 1; transform: translateY(0); }
-}
-
-.modal-content input {
-    width: 100%;
-    padding: 12px;
-    margin-bottom: 15px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
-}
-
-
-/* BUTTON STYLE */
-.btn-primary {
-    padding: 10px 16px;
-    background: var(--primary);
-    border: none;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
-}
-.btn-primary:hover { background: var(--primary-dark); }
-
-.btn-secondary {
-    padding: 10px 16px;
-    background: #999;
-    border: none;
-    color: white;
-    border-radius: 6px;
-    cursor: pointer;
-}
-
-
-/* ============================
-   REPRESENTATION TABLE STYLES
-   ============================ */
-
-.repr-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 15px;
-    font-size: 14px;
-}
-
-.repr-table th {
-    background: var(--primary);
-    color: white;
-    padding: 7px;
-    border: 1px solid var(--border);
-}
-
-.repr-table td {
-    padding: 7px;
-    border: 1px solid var(--border);
-    text-align: center;
-}
-
-.repr-list {
-    margin-top: 10px;
-    font-size: 14px;
-    line-height: 1.8;
-}
-
-/* ============================
-   REAL MAP (LEAFLET) – NEW
-   ============================ */
-
-.map-wrapper {
-    width: 100%;
-    height: calc(100vh - 170px);
-    background: var(--panel);
+    height: 100%;
+    background: var(--bg-elevated);
     display: none;
     position: relative;
-    border-top: 1px solid var(--border);
+    border-top: 1px solid var(--border-subtle);
 }
 
 #map {
@@ -331,73 +321,354 @@ body {
     z-index: 5;
 }
 
-/* Route information panel */
+/* Route info box trên map */
 .route-info {
     position: absolute;
     top: 12px;
     left: 12px;
     z-index: 9000;
-    background: var(--panel);
-    padding: 12px 15px;
-    border-radius: 8px;
-    box-shadow: 0 3px 12px rgba(0,0,0,0.25);
-    font-size: 14px;
+    background: var(--bg-elevated);
+    padding: 12px 14px;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-soft);
+    font-size: 13px;
     min-width: 220px;
-    border: 1px solid var(--border);
+    border: 1px solid var(--border-subtle);
     font-weight: 500;
-}
-
-body.dark .route-info {
-    background: #2c2e36;
-    border: 1px solid #555;
-    color: #e6e6e6;
-}
-
-/* Button style inside popup (Leaflet uses its own popup CSS) */
-.leaflet-popup-content-wrapper {
-    background: var(--panel);
     color: var(--text);
-    border-radius: 8px;
 }
 
-.leaflet-popup-tip {
-    background: var(--panel);
+/* =========================================
+   RESULT PANEL (BOTTOM SHEET)
+   ========================================= */
+
+.result-panel {
+    width: 100%;
+    height: 40vh;                 /* linh hoạt, ~40% màn hình */
+    max-height: 380px;
+    min-height: 220px;
+    background: var(--bg-elevated);
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    display: none;                /* JS sẽ set = flex */
+    flex-direction: column;
+    border-top: 1px solid var(--border-subtle);
+    box-shadow: 0 -8px 24px rgba(15, 23, 42, 0.18);
+    animation: slideUp 0.3s ease;
+    z-index: 15;
 }
 
-/* Marker icons fix for dark mode */
-body.dark .leaflet-default-icon-path {
-    filter: brightness(0.8);
+@keyframes slideUp {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
 }
 
-/* Improve toolbar spacing when map is active */
-#map-tools button {
-    background: var(--primary);
+.result-header {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    padding: 10px 16px;
     color: white;
     font-weight: 600;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 }
 
-#map-tools input {
-    padding: 7px 12px;
-    border-radius: 6px;
-    border: 1px solid var(--border);
+.result-header-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
 }
 
-/* Responsive adjustments */
+.result-header-title span.emoji {
+    font-size: 18px;
+}
+
+.result-header button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 20px;
+    padding: 0 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0.9;
+    transition: opacity 0.18s ease, transform 0.1s ease;
+}
+
+.result-header button:hover {
+    opacity: 1;
+    transform: translateY(-1px);
+}
+
+/* khung nội dung kết quả */
+#resultOutput {
+    padding: 12px 18px 16px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: normal;
+    overflow-y: auto;   /* SCROLL DỌC */
+    overflow-x: auto;   /* SCROLL NGANG (cho ma trận lớn) */
+}
+
+/* custom scrollbar cho result panel */
+#resultOutput::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+#resultOutput::-webkit-scrollbar-track {
+    background: transparent;
+}
+#resultOutput::-webkit-scrollbar-thumb {
+    background: rgba(148, 163, 184, 0.9);
+    border-radius: 999px;
+}
+body.dark #resultOutput::-webkit-scrollbar-thumb {
+    background: rgba(75, 85, 99, 0.95);
+}
+
+/* =========================================
+   MODAL DIALOG
+   ========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.48);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(4px);
+    z-index: 50;
+}
+
+.modal-content {
+    width: 420px;
+    max-width: 92vw;
+    background: var(--bg-elevated);
+    padding: 22px 22px 20px;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    animation: fadeIn 0.28s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px) scale(0.98); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal-content h2 {
+    font-size: 18px;
+    margin-bottom: 14px;
+}
+
+.modal-content input {
+    width: 100%;
+    padding: 10px 12px;
+    margin-bottom: 14px;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-subtle);
+    background: #f9fafb;
+    font-size: 14px;
+    outline: none;
+    transition: border 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+
+.modal-content input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 2px var(--primary-soft);
+    background: #ffffff;
+}
+
+.dlg-btn-row {
+    margin-top: 6px;
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+}
+
+/* buttons chung */
+.btn-primary {
+    padding: 9px 16px;
+    background: var(--primary);
+    border: none;
+    color: #fff;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.4);
+    transition: background 0.16s ease, transform 0.1s ease, box-shadow 0.16s ease;
+}
+.btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
+    box-shadow: 0 6px 16px rgba(37, 99, 235, 0.5);
+}
+.btn-secondary {
+    padding: 9px 16px;
+    background: #9ca3af;
+    border: none;
+    color: #fff;
+    border-radius: 999px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: background 0.16s ease, transform 0.1s ease;
+}
+.btn-secondary:hover {
+    background: #6b7280;
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   NOTIFICATION TOAST (JS tạo inline style
+   nhưng ta tinh chỉnh thêm 1 số thứ chung)
+   ========================================= */
+
+body .toast,
+body .notification {
+    font-family: var(--font-sans);
+}
+
+/* =========================================
+   REPRESENTATION – MATRIX / LIST / EDGE
+   ========================================= */
+
+/* dùng cho table ma trận kề (class="matrix-table") */
+.matrix-table {
+    border-collapse: collapse;
+    margin-top: 10px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    min-width: max-content;  /* cho phép scroll ngang */
+    background: #f9fafb;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.matrix-table th,
+.matrix-table td {
+    border: 1px solid #d4d4d8;
+    padding: 4px 8px;
+    text-align: center;
+}
+
+.matrix-table th {
+    background: linear-gradient(90deg, var(--primary), var(--accent));
+    color: #ffffff;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 2;
+}
+
+.matrix-table tr:nth-child(even) td {
+    background: #f3f4f6;
+}
+
+/* danh sách kề & danh sách cạnh (pre) */
+#resultOutput pre {
+    margin-top: 10px;
+    padding: 10px 12px;
+    background: #0b1120;
+    color: #e5e7eb;
+    border-radius: var(--radius-md);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-x: auto;
+}
+
+/* text trong #resultOutput (p, h2, h3) */
+#resultOutput h2 {
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+#resultOutput h3 {
+    font-size: 15px;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+#resultOutput p {
+    margin-bottom: 4px;
+}
+
+/* nếu bạn còn dùng .repr-table / .repr-list cũ */
+.repr-table {
+    margin-top: 12px;
+}
+.repr-list {
+    margin-top: 10px;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   LEAFLET POPUP TUNE
+   ========================================= */
+
+.leaflet-popup-content-wrapper {
+    background: var(--bg-elevated);
+    color: var(--text);
+    border-radius: 10px;
+    box-shadow: var(--shadow-soft);
+}
+.leaflet-popup-tip {
+    background: var(--bg-elevated);
+}
+
+/* =========================================
+   RESPONSIVE
+   ========================================= */
+
+@media (max-width: 992px) {
+    .toolbar {
+        flex-wrap: wrap;
+        height: auto;
+        padding-top: 8px;
+        padding-bottom: 10px;
+    }
+}
+
 @media (max-width: 768px) {
+    .top-nav {
+        padding: 0 16px;
+    }
+    .top-nav .menu {
+        display: none; /* ẩn menu trên mobile cho gọn */
+    }
+
+    .canvas-wrapper {
+        height: calc(100vh - 60px - 76px); /* bỏ stat-panel nếu cần */
+    }
+
+    .result-panel {
+        height: 45vh;
+        max-height: none;
+    }
+
     .route-info {
         font-size: 12px;
         min-width: 180px;
-        padding: 10px;
+        padding: 9px 10px;
     }
 }
 /* ============================
-   LEAFLET MAP CONTAINER
+   FIX: Overflow for Matrix Display
    ============================ */
 
-.map-container {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 1;         
+.result-panel {
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+
+#resultOutput {
+    overflow-x: auto !important;
+    overflow-y: auto;
+    max-width: 100%;
+    white-space: pre;
 }
