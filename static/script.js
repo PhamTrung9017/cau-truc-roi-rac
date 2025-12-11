@@ -262,9 +262,14 @@ function drawGraph() {
 
         // Cạnh thuộc MST?
         const isInMST = mstEdges.some(e =>
-            (e.source === edge.source && e.target === edge.target) ||
-            (e.source === edge.target && e.target === edge.source)
+           (String(e.source) === String(edge.source) &&
+            String(e.target) === String(edge.target)) ||
+
+           (!graphData.is_directed &&
+            String(e.source) === String(edge.target) &&
+            String(e.target) === String(edge.source))
         );
+
 
         // Cạnh thuộc đường Euler?
         const eulerIdx = eulerianEdges.findIndex(e =>
